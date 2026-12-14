@@ -10,8 +10,7 @@ const config = {
   connectionTimeout: 60000,
   requestTimeout: 60000,
 };
-.input("cashier", sql.NVarChar(100), String(body.cashier || "").slice(0, 100) || null)
-.query("INSERT INTO Sales (Total, PaymentMethod, Cashier) OUTPUT INSERTED.SaleID VALUES (@total, @payment, @cashier)");
+
 let poolPromise;
 function getPool() {
   if (!poolPromise) {
@@ -22,6 +21,7 @@ function getPool() {
   }
   return poolPromise;
 }
+
 // ประวัติบิล (ล่าสุดก่อน)
 app.http("billsList", {
   methods: ["GET"],
@@ -69,6 +69,7 @@ app.http("billItems", {
     }
   },
 });
+
 // ดึงรายการสินค้า
 app.http("products", {
   methods: ["GET"],
@@ -104,6 +105,7 @@ app.http("sales", {
       return { status: 400, jsonBody: { error: "รายการสินค้าไม่ถูกต้อง" } };
     }
     const payment = String(body.paymentMethod || "เงินสด").slice(0, 30);
+    const cashier = String(body.cashier || "").slice(0, 100) || null;
 
     // รวมสินค้าที่ซ้ำกัน
     const cart = new Map();
@@ -140,8 +142,9 @@ app.http("sales", {
       const sale = await new sql.Request(tx)
         .input("total", sql.Decimal(10, 2), total)
         .input("payment", sql.NVarChar(30), payment)
+        .input("cashier", sql.NVarChar(100), cashier)
         .query(
-          "INSERT INTO Sales (Total, PaymentMethod) OUTPUT INSERTED.SaleID VALUES (@total, @payment)"
+          "INSERT INTO Sales (Total, PaymentMethod, Cashier) OUTPUT INSERTED.SaleID VALUES (@total, @payment, @cashier)"
         );
       const saleId = sale.recordset[0].SaleID;
 
@@ -155,8 +158,7 @@ app.http("sales", {
             "INSERT INTO SaleItems (SaleID, ProductID, Quantity, UnitPrice) VALUES (@saleId, @productId, @qty, @price)"
           );
       }
-.input("cashier", sql.NVarChar(100), String(body.cashier || "").slice(0, 100) || null)
-.query("INSERT INTO Sales (Total, PaymentMethod, Cashier) OUTPUT INSERTED.SaleID VALUES (@total, @payment, @cashier)");
+
       await tx.commit();
       return { status: 201, jsonBody: { saleId, total } };
     } catch (err) {
