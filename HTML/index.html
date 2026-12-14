@@ -3,171 +3,179 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>คิดเงินร้านค้า</title>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&display=swap" rel="stylesheet">
+<title>เช็คบิลร้านค้า</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef1f6;--card:#fff;--ink:#17213a;--mute:#5d6880;--line:#d5dbe7;--blue:#2447b3;--lcd:#10251c;--digit:#7dffb0;--red:#b3261e}
+:root{--brand:#4f46e5;--brand2:#7c3aed;--ink:#1e1b3a;--mute:#6b6a85;--line:#e8e7f3;--card:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Anuphan,sans-serif}
-main{display:grid;grid-template-columns:1fr 380px;gap:16px;max-width:1200px;margin:auto;padding:16px}
-h1{font-size:1.4rem;margin:0 0 12px}
-input,select,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--card)}
-input,select{width:100%}
-button{cursor:pointer}
+[hidden]{display:none!important}
+body{margin:0;font-family:'IBM Plex Sans Thai',sans-serif;background:#f5f5fc;color:var(--ink)}
+main{display:grid;grid-template-columns:1fr 390px;gap:24px;padding:24px;max-width:1280px;margin:auto;align-items:start}
+h1{font-size:1.35rem;margin:0 0 14px}
+input,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:11px 14px}
+button{cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s}
+button:not(:disabled):active{transform:scale(.97)}
 button:disabled{opacity:.45;cursor:default}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
-#grid button{text-align:left;min-height:96px}
-#grid b{display:block;font-size:1.3rem;color:var(--blue)}
-small{color:var(--mute)}
-aside{background:var(--card);border-radius:12px;padding:16px;align-self:start;position:sticky;top:16px}
-.lcd{background:var(--lcd);color:var(--digit);border-radius:8px;padding:12px 16px;text-align:right;font-size:2.8rem;font-weight:700;font-variant-numeric:tabular-nums}
-.row{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
-.row span{flex:1}
-.row button{padding:4px 12px}
-label{display:block;margin-top:10px}
-#pay{width:100%;margin-top:12px;background:var(--blue);color:#fff;font-weight:700;font-size:1.2rem}
-#msg{min-height:1.5em;font-weight:600}
-@media(max-width:760px){main{grid-template-columns:1fr}aside{position:static}}
+:focus-visible{outline:3px solid #a5b4fc;outline-offset:1px}
+#scan{width:100%;font-size:1.1rem;padding:15px 18px;box-shadow:0 4px 16px #4f46e514}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+#grid button{display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:18px;padding:14px 10px;line-height:1.4}
+#grid button::before{content:attr(data-icon);font-size:2rem;width:58px;height:58px;display:grid;place-items:center;background:#eeedfd;border-radius:50%;margin-bottom:6px}
+#grid button:not(:disabled):hover{border-color:var(--brand);box-shadow:0 8px 20px #4f46e526;transform:translateY(-2px)}
+#grid b{color:var(--brand);font-size:1.1rem;margin-top:auto}
+#grid small{color:var(--mute)}
+#grid small.low{color:#c2410c;font-weight:600}
+aside{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 10px 32px #1e1b3a14;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+#bill{color:var(--mute)}
+.row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.row span:first-child{flex:1}
+.row span:last-child{min-width:78px;text-align:right;font-weight:600}
+.row button{width:30px;height:30px;padding:0;border-radius:50%}
+#total{font-size:2.3rem;font-weight:700;text-align:center;margin:14px 0;padding:14px;border-radius:16px;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2))}
+aside input,#pay{width:100%;margin-top:10px}
+.seg,.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.seg button,.quick button{flex:1;padding:8px}
+.seg button[aria-pressed=true]{background:#eeedfd;border-color:var(--brand);color:var(--brand);font-weight:700}
+#change{color:#047857;font-weight:700;font-size:1.2rem;text-align:right}
+#pay{background:#059669;border:0;color:#fff;font-weight:700;font-size:1.2rem;padding:15px}
+#msg{min-height:1.5em;margin-bottom:0;text-align:center;font-weight:600}
+@media(max-width:800px){main{grid-template-columns:1fr;padding:14px}aside{position:static;max-height:none}#grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
 <main>
   <section>
-    <h1>คิดเงินร้านค้า</h1>
-    <input id="search" placeholder="สแกนบาร์โค้ด หรือพิมพ์ชื่อสินค้า" aria-label="ค้นหาสินค้า" autofocus>
+    <h1>🏪 เช็คบิลร้านค้า</h1>
+    <input id="scan" placeholder="สแกนบาร์โค้ด หรือพิมพ์ชื่อสินค้า แล้วกด Enter" autofocus autocomplete="off">
     <div id="grid">กำลังโหลดสินค้า…</div>
   </section>
   <aside>
-    <div class="lcd" id="total">0.00</div>
-    <div id="cart"></div>
-    <label>วิธีชำระเงิน
-      <select id="method"><option>เงินสด</option><option>โอนเงิน</option></select>
-    </label>
-    <label id="cashBox">รับเงินมา (บาท)
-      <input id="cash" type="number" min="0" inputmode="decimal">
-    </label>
-    <p id="change"></p>
-    <button id="pay" disabled>บันทึกการขาย</button>
+    <h1>🧾 บิลปัจจุบัน</h1>
+    <div id="bill"></div>
+    <div id="total"></div>
+    <input id="cashier" placeholder="ชื่อแคชเชียร์">
+    <input id="method" type="hidden" value="เงินสด">
+    <div class="seg" role="group" aria-label="วิธีชำระเงิน"><button aria-pressed="true" value="เงินสด">💵 เงินสด</button><button aria-pressed="false" value="โอนเงิน">📱 โอนเงิน</button><button aria-pressed="false" value="บัตร">💳 บัตร</button></div>
+    <input id="cash" type="number" min="0" step="0.01" placeholder="รับเงินมา (บาท)">
+    <div class="quick" id="quick"><button value="">พอดี</button><button value="50">50</button><button value="100">100</button><button value="500">500</button><button value="1000">1000</button></div>
+    <div id="change"></div>
+    <button id="pay">ชำระเงิน</button>
     <p id="msg" role="status"></p>
   </aside>
 </main>
 <script>
 const $ = id => document.getElementById(id);
-let products = [], busy = false;
-const cart = new Map();
-const money = n => n.toLocaleString('th-TH', {minimumFractionDigits: 2});
+const baht = n => n.toLocaleString('th-TH', { minimumFractionDigits: 2 }) + ' ฿';
+const icons = [['น้ำดื่ม','💧'],['บะหมี่','🍜'],['นม','🥛'],['อัดลม','🥤'],['ชา','🍵'],['กาแฟ','☕'],['ชูกำลัง','⚡'],['น้ำแข็ง','🧊'],['ขนมปัง','🍞'],['มันฝรั่ง','🍟'],['ช็อกโกแลต','🍫'],['ลูกอม','🍬'],['ปลากระป๋อง','🐟'],['ข้าว','🍚'],['ไข่','🥚'],['น้ำมัน','🌻'],['น้ำปลา','🍶'],['น้ำตาล','🧂'],['สบู่','🧼'],['ยาสีฟัน','🪥'],['แชมพู','🧴'],['ผงซักฟอก','🧺'],['ทิชชู','🧻']];
+let products = [], cart = new Map(), busy = false;
 const total = () => [...cart].reduce((s, [p, q]) => s + Math.round(p.Price * 100) * q, 0) / 100;
 
-function el(tag, text, onClick) {
+function el(tag, text, onclick) {
   const e = document.createElement(tag);
   e.textContent = text;
-  if (onClick) e.onclick = onClick;
+  if (onclick) e.onclick = onclick;
   return e;
 }
 
-function say(text, bad) {
-  $('msg').textContent = text;
-  $('msg').style.color = bad ? 'var(--red)' : 'var(--blue)';
-}
-
 async function load() {
-  try {
-    const r = await fetch('/api/products');
-    if (!r.ok) throw new Error();
-    products = await r.json();
-    drawGrid();
-  } catch {
-    $('grid').textContent = 'โหลดสินค้าไม่ได้ รอสักครู่แล้วรีเฟรชหน้านี้';
-  }
+  const res = await fetch('/api/products');
+  const data = await res.json();
+  if (!res.ok) { $('grid').textContent = data.error; return; }
+  products = data;
+  cart = new Map([...cart].map(([p, q]) => [products.find(x => x.ProductID === p.ProductID), q]));
+  renderGrid();
+  renderBill();
 }
 
-function drawGrid() {
-  const q = $('search').value.trim().toLowerCase();
+function renderGrid() {
+  const k = $('scan').value.trim().toLowerCase();
   $('grid').replaceChildren(...products
-    .filter(p => p.Name.toLowerCase().includes(q) || p.Barcode.includes(q))
+    .filter(p => p.Name.toLowerCase().includes(k) || p.Barcode.includes(k))
     .map(p => {
-      const b = el('button', p.Name, () => change(p, 1));
-      b.append(el('b', '฿' + p.Price), el('small', 'เหลือ ' + p.Stock));
+      const b = el('button', p.Name, () => add(p, 1));
+      b.append(el('b', baht(p.Price)), el('small', 'เหลือ ' + p.Stock));
       b.disabled = p.Stock === 0;
+      b.dataset.icon = (icons.find(([k]) => p.Name.includes(k)) || ['', '🛒'])[1];
+      if (p.Stock <= 10) b.querySelector('small').className = 'low';
       return b;
     }));
 }
 
-function change(p, delta) {
+function add(p, n) {
   if (busy) return;
-  const q = (cart.get(p) || 0) + delta;
-  if (q > p.Stock) return say(p.Name + ' สต็อกไม่พอ', true);
-  q > 0 ? cart.set(p, q) : cart.delete(p);
-  say('');
-  drawCart();
+  const q = (cart.get(p) || 0) + n;
+  $('msg').textContent = q > p.Stock ? p.Name + ' มีในสต็อก ' + p.Stock : '';
+  if (q <= 0) cart.delete(p);
+  else if (q <= p.Stock) cart.set(p, q);
+  renderBill();
 }
 
-function drawCart() {
-  $('total').textContent = money(total());
-  $('cart').replaceChildren(...[...cart].map(([p, q]) => {
+function renderBill() {
+  $('bill').replaceChildren(...[...cart].map(([p, q]) => {
     const row = el('div', '');
     row.className = 'row';
-    row.append(el('span', p.Name), el('button', '−', () => change(p, -1)),
-      el('b', q), el('button', '+', () => change(p, 1)));
+    row.append(el('span', p.Name), el('button', '−', () => add(p, -1)), el('span', q),
+      el('button', '+', () => add(p, 1)), el('span', baht(p.Price * q)));
     return row;
   }));
-  check();
-}
-
-function check() {
+  if (!cart.size) $('bill').textContent = 'ยังไม่มีสินค้า สแกนหรือกดเลือกสินค้า';
+  $('total').textContent = baht(total());
   const isCash = $('method').value === 'เงินสด';
+  $('cash').hidden = $('change').hidden = $('quick').hidden = !isCash;
   const diff = Number($('cash').value) - total();
-  $('cashBox').hidden = !isCash;
-  $('change').textContent = isCash && cart.size && $('cash').value
-    ? (diff < 0 ? 'ยังขาด ' : 'เงินทอน ') + money(Math.abs(diff)) + ' บาท' : '';
-  $('pay').disabled = busy || !cart.size || (isCash && diff < 0);
+  $('change').textContent = $('cash').value && diff >= 0 ? 'เงินทอน ' + baht(diff) : '';
+  $('pay').disabled = busy || !cart.size || (isCash && !($('cash').value && diff >= 0));
 }
 
-$('search').oninput = drawGrid;
-$('search').onkeydown = e => {
+$('scan').oninput = renderGrid;
+$('scan').onkeydown = e => {
   if (e.key !== 'Enter') return;
-  const p = products.find(x => x.Barcode === $('search').value.trim());
-  if (!p) return;
-  change(p, 1);
-  $('search').value = '';
-  drawGrid();
+  const k = $('scan').value.trim();
+  if (!k) return;
+  const matches = products.filter(p => p.Name.includes(k));
+  const p = products.find(x => x.Barcode === k) || (matches.length === 1 ? matches[0] : null);
+  if (!p) { $('msg').textContent = 'ไม่พบสินค้า หรือพบหลายรายการ'; return; }
+  $('scan').value = '';
+  renderGrid();
+  add(p, 1);
 };
-$('method').onchange = check;
-$('cash').oninput = check;
+$('cash').oninput = renderBill;
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+  $('method').value = b.value;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  renderBill();
+});
+document.querySelectorAll('.quick button').forEach(b => b.onclick = () => {
+  $('cash').value = b.value || total();
+  renderBill();
+});
 
 $('pay').onclick = async () => {
-  const changeText = $('change').textContent;
-  busy = true;
-  check();
-  say('กำลังบันทึก…');
+  const change = $('change').hidden ? '' : ' ' + $('change').textContent;
+  busy = true; renderBill();
   try {
-    const r = await fetch('/api/sales', {
+    const res = await fetch('/api/sales', {
       method: 'POST',
-      headers: {'Content-Type': 'application/json'},
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
+        items: [...cart].map(([p, q]) => ({ productId: p.ProductID, quantity: q })),
         paymentMethod: $('method').value,
-        items: [...cart].map(([p, q]) => ({productId: p.ProductID, quantity: q}))
+        cashier: $('cashier').value
       })
     });
-    const data = await r.json();
-    if (!r.ok) {
-      say(data.error || 'บันทึกการขายไม่สำเร็จ', true);
-    } else {
-      cart.clear();
-      $('cash').value = '';
-      drawCart();
-      say(`บันทึกบิล #${data.saleId} แล้ว ยอด ${money(data.total)} บาท ${changeText}`);
-      await load();
-    }
-  } catch {
-    say('การเชื่อมต่อขัดข้อง ตรวจสต็อกก่อนกดบันทึกซ้ำ', true);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+    cart.clear(); $('cash').value = '';
+    $('msg').textContent = 'บันทึกบิล #' + data.saleId + ' ยอด ' + baht(data.total) + change;
+    await load();
+  } catch (e) {
+    $('msg').textContent = e.message;
+  } finally {
+    busy = false; renderBill(); $('scan').focus();
   }
-  busy = false;
-  check();
 };
 
-load();
+load().catch(() => $('grid').textContent = 'ติดต่อเซิร์ฟเวอร์ไม่ได้ ลองรีเฟรชหน้า');
 </script>
 </body>
 </html>
