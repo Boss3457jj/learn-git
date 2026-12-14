@@ -20,6 +20,9 @@ jobs:
           submodules: true
           lfs: false
       - name: Build And Deploy
+      app_location: "HTML"
+api_location: "api"
+output_location: ""
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
         with:
