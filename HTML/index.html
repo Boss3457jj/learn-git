@@ -251,10 +251,29 @@ function el(tag, text, cls) {
 function say(text, kind) { const m = $('msg'); m.textContent = text || ''; m.className = kind || ''; }
 
 /* ---------- โหลดสินค้า ---------- */
+async function fetchJson(url) {
+  const res = await fetch(url);
+  const text = await res.text();
+  let data = null;
+  try { data = JSON.parse(text); } catch { /* ไม่ใช่ JSON */ }
+  if (!res.ok || data === null) {
+    const err = new Error((data && data.error) || 'เซิร์ฟเวอร์ตอบกลับผิดปกติ (HTTP ' + res.status + ')');
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}
+
 async function load() {
-  const res = await fetch('/api/products');
-  const data = await res.json();
-  if (!res.ok) { $('grid').textContent = data.error; return; }
+  let data;
+  for (let attempt = 1; ; attempt++) {
+    try { data = await fetchJson('/api/products'); break; }
+    catch (e) {
+      if (attempt >= 3) throw e;
+      $('grid').textContent = 'กำลังเชื่อมต่อฐานข้อมูล (ครั้งที่ ' + attempt + ')… ครั้งแรกอาจใช้เวลาสักครู่';
+      await new Promise(r => setTimeout(r, 5000));
+    }
+  }
   products = data;
   for (const id of [...cart.keys()]) {
     const p = byId(id);
@@ -439,7 +458,17 @@ $('histBtn').onclick = async () => {
 $('histClose').onclick = () => $('histDlg').close();
 
 renderBill();
-load().catch(() => $('grid').textContent = 'ติดต่อเซิร์ฟเวอร์ไม่ได้ ลองรีเฟรชหน้า');
+function start() {
+  $('grid').textContent = 'กำลังโหลดสินค้า…';
+  load().catch(e => {
+    const box = el('div', '', 'empty');
+    const retry = el('button', 'ลองใหม่', 'chip');
+    retry.onclick = start;
+    box.append('โหลดสินค้าไม่สำเร็จ: ' + e.message, document.createElement('br'), document.createElement('br'), retry);
+    $('grid').replaceChildren(box);
+  });
+}
+start();
 </script>
 </body>
 </html>
