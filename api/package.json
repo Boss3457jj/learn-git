@@ -1,8 +1,10 @@
 {
   "name": "shop-pos",
   "version": "1.0.0",
-  "main": "server.js",
-  "scripts": { "start": "node server.js" },
+  "main": "src/functions/*.js",
   "engines": { "node": ">=20" },
-  "dependencies": { "express": "^4.21.2", "mssql": "^11.0.1" }
+  "dependencies": {
+    "@azure/functions": "^4.5.0",
+    "mssql": "^11.0.1"
+  }
 }
