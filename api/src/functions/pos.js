@@ -10,7 +10,8 @@ const config = {
   connectionTimeout: 60000,
   requestTimeout: 60000,
 };
-
+.input("cashier", sql.NVarChar(100), String(body.cashier || "").slice(0, 100) || null)
+.query("INSERT INTO Sales (Total, PaymentMethod, Cashier) OUTPUT INSERTED.SaleID VALUES (@total, @payment, @cashier)");
 let poolPromise;
 function getPool() {
   if (!poolPromise) {
@@ -154,7 +155,8 @@ app.http("sales", {
             "INSERT INTO SaleItems (SaleID, ProductID, Quantity, UnitPrice) VALUES (@saleId, @productId, @qty, @price)"
           );
       }
-
+.input("cashier", sql.NVarChar(100), String(body.cashier || "").slice(0, 100) || null)
+.query("INSERT INTO Sales (Total, PaymentMethod, Cashier) OUTPUT INSERTED.SaleID VALUES (@total, @payment, @cashier)");
       await tx.commit();
       return { status: 201, jsonBody: { saleId, total } };
     } catch (err) {
