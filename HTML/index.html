@@ -1,257 +1,173 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ทะเบียนนักศึกษา</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<title>คิดเงินร้านค้า</title>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #eef1f4;
-    --surface: #ffffff;
-    --ink: #15232e;
-    --muted: #5a6b78;
-    --line: #cdd6dd;
-    --accent: #0b6e6e;
-    --accent-ink: #ffffff;
-    --danger: #b3261e;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #11191f;
-      --surface: #1a252d;
-      --ink: #e7eef3;
-      --muted: #94a5b1;
-      --line: #2f3e49;
-      --accent: #3fb5b5;
-      --accent-ink: #08201f;
-      --danger: #ff8a80;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "IBM Plex Sans Thai", "Noto Sans Thai", "Sarabun", system-ui, sans-serif;
-    line-height: 1.6;
-  }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
-  h1 { font-size: 1.75rem; font-weight: 600; margin: 0 0 4px; }
-  .sub { color: var(--muted); margin: 0 0 24px; }
-
-  form {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 16px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 24px;
-  }
-  label { display: block; font-size: .9rem; color: var(--muted); margin-bottom: 4px; }
-  input {
-    width: 100%;
-    font: inherit;
-    color: var(--ink);
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 8px 10px;
-  }
-  input:focus-visible, button:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-  .actions { grid-column: 1 / -1; display: flex; gap: 8px; }
-  button {
-    font: inherit;
-    cursor: pointer;
-    border-radius: 6px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink);
-    padding: 8px 14px;
-  }
-  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 500; }
-  button.danger { color: var(--danger); }
-  button:disabled { opacity: .6; cursor: progress; }
-
-  #status { min-height: 1.6em; margin: 0 0 12px; color: var(--muted); }
-  #status.error { color: var(--danger); }
-
-  .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
-  table { width: 100%; border-collapse: collapse; min-width: 520px; }
-  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); }
-  th { font-weight: 500; color: var(--muted); font-size: .9rem; }
-  tr:last-child td { border-bottom: 0; }
-  td.row-actions { display: flex; gap: 6px; justify-content: flex-end; }
-  td.row-actions button { padding: 4px 10px; font-size: .9rem; }
-  .empty { padding: 24px 14px; color: var(--muted); }
-
-  @media (max-width: 560px) { form { grid-template-columns: 1fr; } }
+:root{--bg:#eef1f6;--card:#fff;--ink:#17213a;--mute:#5d6880;--line:#d5dbe7;--blue:#2447b3;--lcd:#10251c;--digit:#7dffb0;--red:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Anuphan,sans-serif}
+main{display:grid;grid-template-columns:1fr 380px;gap:16px;max-width:1200px;margin:auto;padding:16px}
+h1{font-size:1.4rem;margin:0 0 12px}
+input,select,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--card)}
+input,select{width:100%}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+#grid button{text-align:left;min-height:96px}
+#grid b{display:block;font-size:1.3rem;color:var(--blue)}
+small{color:var(--mute)}
+aside{background:var(--card);border-radius:12px;padding:16px;align-self:start;position:sticky;top:16px}
+.lcd{background:var(--lcd);color:var(--digit);border-radius:8px;padding:12px 16px;text-align:right;font-size:2.8rem;font-weight:700;font-variant-numeric:tabular-nums}
+.row{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row span{flex:1}
+.row button{padding:4px 12px}
+label{display:block;margin-top:10px}
+#pay{width:100%;margin-top:12px;background:var(--blue);color:#fff;font-weight:700;font-size:1.2rem}
+#msg{min-height:1.5em;font-weight:600}
+@media(max-width:760px){main{grid-template-columns:1fr}aside{position:static}}
 </style>
 </head>
 <body>
 <main>
-  <h1>ทะเบียนนักศึกษา</h1>
-  <p class="sub">เพิ่ม ดู แก้ไข และลบรายชื่อ ข้อมูลเก็บใน Azure SQL Database</p>
-
-  <form id="form">
-    <div>
-      <label for="name">ชื่อ-นามสกุล</label>
-      <input id="name" maxlength="100" required autocomplete="off">
-    </div>
-    <div>
-      <label for="email">อีเมล</label>
-      <input id="email" type="email" maxlength="100" autocomplete="off">
-    </div>
-    <div class="actions">
-      <button type="submit" id="save" class="primary">เพิ่มรายชื่อ</button>
-      <button type="button" id="cancel" hidden>ยกเลิกการแก้ไข</button>
-    </div>
-  </form>
-
-  <p id="status" role="status"></p>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr><th>ชื่อ-นามสกุล</th><th>อีเมล</th><th><span class="sr-only"></span></th></tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
-    <div id="empty" class="empty" hidden>ยังไม่มีรายชื่อ กรอกฟอร์มด้านบนเพื่อเพิ่มรายชื่อแรก</div>
-  </div>
+  <section>
+    <h1>คิดเงินร้านค้า</h1>
+    <input id="search" placeholder="สแกนบาร์โค้ด หรือพิมพ์ชื่อสินค้า" aria-label="ค้นหาสินค้า" autofocus>
+    <div id="grid">กำลังโหลดสินค้า…</div>
+  </section>
+  <aside>
+    <div class="lcd" id="total">0.00</div>
+    <div id="cart"></div>
+    <label>วิธีชำระเงิน
+      <select id="method"><option>เงินสด</option><option>โอนเงิน</option></select>
+    </label>
+    <label id="cashBox">รับเงินมา (บาท)
+      <input id="cash" type="number" min="0" inputmode="decimal">
+    </label>
+    <p id="change"></p>
+    <button id="pay" disabled>บันทึกการขาย</button>
+    <p id="msg" role="status"></p>
+  </aside>
 </main>
-
 <script>
-  const API = "/api/students";
-  const form = document.getElementById("form");
-  const nameEl = document.getElementById("name");
-  const emailEl = document.getElementById("email");
-  const saveBtn = document.getElementById("save");
-  const cancelBtn = document.getElementById("cancel");
-  const rowsEl = document.getElementById("rows");
-  const emptyEl = document.getElementById("empty");
-  const statusEl = document.getElementById("status");
+const $ = id => document.getElementById(id);
+let products = [], busy = false;
+const cart = new Map();
+const money = n => n.toLocaleString('th-TH', {minimumFractionDigits: 2});
+const total = () => [...cart].reduce((s, [p, q]) => s + Math.round(p.Price * 100) * q, 0) / 100;
 
-  let editingId = null;
+function el(tag, text, onClick) {
+  const e = document.createElement(tag);
+  e.textContent = text;
+  if (onClick) e.onclick = onClick;
+  return e;
+}
 
-  function setStatus(msg, isError = false) {
-    statusEl.textContent = msg;
-    statusEl.className = isError ? "error" : "";
+function say(text, bad) {
+  $('msg').textContent = text;
+  $('msg').style.color = bad ? 'var(--red)' : 'var(--blue)';
+}
+
+async function load() {
+  try {
+    const r = await fetch('/api/products');
+    if (!r.ok) throw new Error();
+    products = await r.json();
+    drawGrid();
+  } catch {
+    $('grid').textContent = 'โหลดสินค้าไม่ได้ รอสักครู่แล้วรีเฟรชหน้านี้';
   }
+}
 
-  async function request(url, options) {
-    const res = await fetch(url, options);
-    if (!res.ok) {
-      let detail = "";
-      try { detail = (await res.json()).error || ""; } catch (_) {}
-      throw new Error(detail || "เกิดข้อผิดพลาด (" + res.status + ")");
+function drawGrid() {
+  const q = $('search').value.trim().toLowerCase();
+  $('grid').replaceChildren(...products
+    .filter(p => p.Name.toLowerCase().includes(q) || p.Barcode.includes(q))
+    .map(p => {
+      const b = el('button', p.Name, () => change(p, 1));
+      b.append(el('b', '฿' + p.Price), el('small', 'เหลือ ' + p.Stock));
+      b.disabled = p.Stock === 0;
+      return b;
+    }));
+}
+
+function change(p, delta) {
+  if (busy) return;
+  const q = (cart.get(p) || 0) + delta;
+  if (q > p.Stock) return say(p.Name + ' สต็อกไม่พอ', true);
+  q > 0 ? cart.set(p, q) : cart.delete(p);
+  say('');
+  drawCart();
+}
+
+function drawCart() {
+  $('total').textContent = money(total());
+  $('cart').replaceChildren(...[...cart].map(([p, q]) => {
+    const row = el('div', '');
+    row.className = 'row';
+    row.append(el('span', p.Name), el('button', '−', () => change(p, -1)),
+      el('b', q), el('button', '+', () => change(p, 1)));
+    return row;
+  }));
+  check();
+}
+
+function check() {
+  const isCash = $('method').value === 'เงินสด';
+  const diff = Number($('cash').value) - total();
+  $('cashBox').hidden = !isCash;
+  $('change').textContent = isCash && cart.size && $('cash').value
+    ? (diff < 0 ? 'ยังขาด ' : 'เงินทอน ') + money(Math.abs(diff)) + ' บาท' : '';
+  $('pay').disabled = busy || !cart.size || (isCash && diff < 0);
+}
+
+$('search').oninput = drawGrid;
+$('search').onkeydown = e => {
+  if (e.key !== 'Enter') return;
+  const p = products.find(x => x.Barcode === $('search').value.trim());
+  if (!p) return;
+  change(p, 1);
+  $('search').value = '';
+  drawGrid();
+};
+$('method').onchange = check;
+$('cash').oninput = check;
+
+$('pay').onclick = async () => {
+  const changeText = $('change').textContent;
+  busy = true;
+  check();
+  say('กำลังบันทึก…');
+  try {
+    const r = await fetch('/api/sales', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        paymentMethod: $('method').value,
+        items: [...cart].map(([p, q]) => ({productId: p.ProductID, quantity: q}))
+      })
+    });
+    const data = await r.json();
+    if (!r.ok) {
+      say(data.error || 'บันทึกการขายไม่สำเร็จ', true);
+    } else {
+      cart.clear();
+      $('cash').value = '';
+      drawCart();
+      say(`บันทึกบิล #${data.saleId} แล้ว ยอด ${money(data.total)} บาท ${changeText}`);
+      await load();
     }
-    return res.status === 204 ? null : res.json();
+  } catch {
+    say('การเชื่อมต่อขัดข้อง ตรวจสต็อกก่อนกดบันทึกซ้ำ', true);
   }
+  busy = false;
+  check();
+};
 
-  async function load() {
-    setStatus("กำลังโหลดข้อมูล ถ้าฐานข้อมูลเพิ่งตื่น อาจใช้เวลาถึง 1 นาที");
-    try {
-      const students = await request(API);
-      render(students);
-      setStatus("");
-    } catch (err) {
-      setStatus("โหลดข้อมูลไม่ได้: " + err.message, true);
-    }
-  }
-
-  function cell(text) {
-    const td = document.createElement("td");
-    td.textContent = text || "";
-    return td;
-  }
-
-  function render(students) {
-    rowsEl.replaceChildren();
-    emptyEl.hidden = students.length > 0;
-    for (const s of students) {
-      const tr = document.createElement("tr");
-      tr.append(cell(s.Name), cell(s.Email));
-
-      const actions = document.createElement("td");
-      actions.className = "row-actions";
-
-      const edit = document.createElement("button");
-      edit.textContent = "แก้ไข";
-      edit.addEventListener("click", () => startEdit(s));
-
-      const del = document.createElement("button");
-      del.textContent = "ลบ";
-      del.className = "danger";
-      del.addEventListener("click", () => remove(s));
-
-      actions.append(edit, del);
-      tr.append(actions);
-      rowsEl.append(tr);
-    }
-  }
-
-  function startEdit(s) {
-    editingId = s.Id;
-    nameEl.value = s.Name;
-    emailEl.value = s.Email || "";
-    saveBtn.textContent = "บันทึกการแก้ไข";
-    cancelBtn.hidden = false;
-    nameEl.focus();
-  }
-
-  function resetForm() {
-    editingId = null;
-    form.reset();
-    saveBtn.textContent = "เพิ่มรายชื่อ";
-    cancelBtn.hidden = true;
-  }
-
-  cancelBtn.addEventListener("click", resetForm);
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const body = JSON.stringify({ name: nameEl.value.trim(), email: emailEl.value.trim() });
-    const headers = { "Content-Type": "application/json" };
-    saveBtn.disabled = true;
-    try {
-      if (editingId === null) {
-        await request(API, { method: "POST", headers, body });
-        setStatus("เพิ่มรายชื่อแล้ว");
-      } else {
-        await request(API + "/" + editingId, { method: "PUT", headers, body });
-        setStatus("บันทึกการแก้ไขแล้ว");
-      }
-      resetForm();
-      const students = await request(API);
-      render(students);
-    } catch (err) {
-      setStatus("บันทึกไม่ได้: " + err.message, true);
-    } finally {
-      saveBtn.disabled = false;
-    }
-  });
-
-  async function remove(s) {
-    if (!confirm("ลบ " + s.Name + " ใช่ไหม")) return;
-    try {
-      await request(API + "/" + s.Id, { method: "DELETE" });
-      setStatus("ลบรายชื่อแล้ว");
-      if (editingId === s.Id) resetForm();
-      render(await request(API));
-    } catch (err) {
-      setStatus("ลบไม่ได้: " + err.message, true);
-    }
-  }
-
-  load();
+load();
 </script>
 </body>
 </html>
