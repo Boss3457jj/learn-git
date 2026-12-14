@@ -21,7 +21,53 @@ function getPool() {
   }
   return poolPromise;
 }
+// ประวัติบิล (ล่าสุดก่อน)
+app.http("billsList", {
+  methods: ["GET"],
+  authLevel: "anonymous",
+  route: "bills",
+  handler: async (request, context) => {
+    try {
+      const pool = await getPool();
+      const limit = Math.min(parseInt(request.query.get("limit")) || 50, 200);
+      const result = await pool.request()
+        .input("limit", sql.Int, limit)
+        .query("SELECT TOP (@limit) * FROM Sales ORDER BY SaleID DESC");
+      return { jsonBody: result.recordset };
+    } catch (err) {
+      context.error("bills list error:", err);
+      return { status: 500, jsonBody: { error: "โหลดประวัติบิลไม่สำเร็จ" } };
+    }
+  },
+});
 
+// รายการสินค้าในบิลเดียว
+app.http("billItems", {
+  methods: ["GET"],
+  authLevel: "anonymous",
+  route: "bills/{id}",
+  handler: async (request, context) => {
+    const id = parseInt(request.params.id);
+    if (!Number.isInteger(id)) {
+      return { status: 400, jsonBody: { error: "เลขบิลไม่ถูกต้อง" } };
+    }
+    try {
+      const pool = await getPool();
+      const result = await pool.request()
+        .input("id", sql.Int, id)
+        .query(`
+          SELECT p.Name, si.Quantity, si.UnitPrice
+          FROM SaleItems si
+          JOIN Products p ON p.ProductID = si.ProductID
+          WHERE si.SaleID = @id
+        `);
+      return { jsonBody: result.recordset };
+    } catch (err) {
+      context.error("bill items error:", err);
+      return { status: 500, jsonBody: { error: "โหลดรายการในบิลไม่สำเร็จ" } };
+    }
+  },
+});
 // ดึงรายการสินค้า
 app.http("products", {
   methods: ["GET"],
